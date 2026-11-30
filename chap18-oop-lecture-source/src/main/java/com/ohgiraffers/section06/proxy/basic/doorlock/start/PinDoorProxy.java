@@ -25,7 +25,7 @@ public class PinDoorProxy implements Door {
             return "번호 틀림";
         }
 
-        return "문 열림";
+        return target.open(pin);
     }
 
     // TODO 단계 5: open에서 input이 pin과 다르면 wrongCount를 1 늘리고 "번호 틀림"을 돌려준다

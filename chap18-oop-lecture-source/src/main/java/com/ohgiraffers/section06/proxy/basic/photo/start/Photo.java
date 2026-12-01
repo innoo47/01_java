@@ -1,0 +1,24 @@
+package com.ohgiraffers.section06.proxy.basic.photo.start;
+
+/* 큰 사진 파일. 객체를 만들 때 바로 불러온다(불러오는 데 시간이 걸린다고 가정한다). 이 파일은 고치지 않는다. */
+public class Photo implements Image {
+
+    private static int loadCount = 0;
+
+    private String name;
+
+    public Photo(String name) {
+        this.name = name;
+        loadCount++;
+        System.out.println("불러오기: " + name);
+    }
+
+    @Override
+    public String show() {
+        return "보여 준 사진: " + name;
+    }
+
+    public static int getLoadCount() {
+        return loadCount;
+    }
+}

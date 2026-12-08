@@ -1,0 +1,15 @@
+package com.ohgiraffers.section21.command.example;
+
+public class LightOffCommand implements Command {
+
+    private Light light;
+
+    public LightOffCommand(Light light) {
+        this.light = light;
+    }
+
+    @Override
+    public void execute() {
+        light.off();
+    }
+}
